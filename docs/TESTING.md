@@ -15,3 +15,11 @@ Tests are executed via `sbt test`.
 
 - `src/test/scala/`: Contains test suites. Each domain component (`Analyzer`, `VerificationSuite`, `CsvSource`, etc.) has its own `*Suite.scala` class.
 - `src/test/resources/fixtures/`: Contains small CSV fixtures for parser validation and regression testing.
+
+## Spark
+
+`SparkVerificationSuite` starts a local Spark with two threads and checks, among other things, that 500 random rows give
+the same report as the engine in memory with 1, 7 and 600 partitions.
+
+Run by hand on 2026-12-26: two million rows in a standalone cluster of Spark 4.3.0 with two executors, submitted with the
+`--jars` of the README. Every metric had its known value.

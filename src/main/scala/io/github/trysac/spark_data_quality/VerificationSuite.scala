@@ -1,6 +1,6 @@
 package io.github.trysac.spark_data_quality
 
-import scala.collection.mutable.{LinkedHashMap, LinkedHashSet}
+import scala.collection.mutable.LinkedHashSet
 
 /** Outcome status of an individual constraint. */
 enum ConstraintStatus {
@@ -85,15 +85,17 @@ final case class VerificationResult(
   */
 object VerificationSuite {
 
+  /** Rows held in memory at a time while a partition is scanned. */
+  private val BatchRows = 8192
+
   private val MetricNamePattern = "^([a-zA-Z]+)(?:\\((.+)\\))?$".r
 
   /** Runs all `checks` and `anomalyChecks` against `data`.
     *
-    * Each partition of `data` is materialized once per partition so all distinct analyzers compute
-    * their per-partition states in a single pass, and partition states are merged in partition
-    * order. When `repository` is provided, historical anomaly checks are evaluated against entries
-    * before `key` (or `Long.MaxValue` if `key` is omitted), and the newly computed metrics are
-    * saved under `key` when `key` is provided.
+    * Each partition of `data` is read once for all the analyzers, and partition states are merged
+    * in partition order. When `repository` is provided, historical anomaly checks are evaluated
+    * against entries before `key` (or `Long.MaxValue` if `key` is omitted), and the newly computed
+    * metrics are saved under `key` when `key` is provided.
     */
   def run(
       data: DataSource,
@@ -102,50 +104,87 @@ object VerificationSuite {
       key: Option[ResultKey] = None,
       anomalyChecks: Seq[AnomalyCheck] = Nil,
   ): VerificationResult = {
-    val schema = data.schema
-
-    // Collect distinct analyzers in deterministic encounter order
-    val analyzersSet = LinkedHashSet.empty[Analyzer]
-    for {
-      check <- checks
-      constraint <- check.constraints
-    } {
-      constraint.analyzer.validate(schema)
-      val _ = analyzersSet += constraint.analyzer
+    val analyzers = plan(data.schema, checks, anomalyChecks)
+    val states = data.partitions.foldLeft(analyzers.map(_.zeroState)) { (current, rows) =>
+      merge(analyzers, current, scan(rows, data.schema, analyzers))
     }
-    for (ac <- anomalyChecks) {
-      if (!analyzersSet.exists(_.metricName == ac.metric)) {
-        val inferred = inferAnalyzerForMetric(ac.metric, schema)
-        inferred.validate(schema)
-        val _ = analyzersSet += inferred
-      }
+    val metrics = analyzers.zip(states).map { case (analyzer, state) =>
+      analyzer -> analyzer.metricUntyped(state)
     }
-    val analyzers = analyzersSet.toVector
+    evaluate(analyzers, metrics.toMap, checks, repository, key, anomalyChecks)
+  }
 
-    // Compute per-partition states in a single pass per partition, then merge in partition order
-    val initialStates: Vector[AnalyzerState] = analyzers.map(_.zeroState)
-    val mergedStates: Vector[AnalyzerState] = data.partitions.foldLeft(initialStates) {
-      (currentStates, partitionIter) =>
-        val partitionRows = partitionIter.toVector
-        if (partitionRows.isEmpty) {
-          currentStates
-        } else {
-          analyzers.indices.toVector.map { i =>
-            val analyzer = analyzers(i)
-            val partState = analyzer.computePartition(partitionRows, schema)
-            analyzer.mergeUntyped(currentStates(i), partState)
-          }
+  /** The distinct analyzers that the checks need, in the order they are found, all of them valid
+    * for `schema`.
+    */
+  private[spark_data_quality] def plan(
+      schema: Schema,
+      checks: Seq[Check],
+      anomalyChecks: Seq[AnomalyCheck],
+  ): Vector[Analyzer] = {
+    val analyzers = LinkedHashSet.from(checks.flatMap(_.constraints.map(_.analyzer)))
+    analyzers.foreach(_.validate(schema))
+    for (ac <- anomalyChecks if !analyzers.exists(_.metricName == ac.metric)) {
+      val inferred = inferAnalyzerForMetric(ac.metric, schema)
+      inferred.validate(schema)
+      val _ = analyzers += inferred
+    }
+    analyzers.toVector
+  }
+
+  /** Computes the states of a partition in one pass, holding [[BatchRows]] rows at a time. */
+  private[spark_data_quality] def scan(
+      rows: Iterator[IndexedSeq[Cell]],
+      schema: Schema,
+      analyzers: Vector[Analyzer],
+  ): Vector[AnalyzerState] =
+    rows.grouped(BatchRows).foldLeft(analyzers.map(_.zeroState)) { (states, batch) =>
+      merge(analyzers, states, analyzers.map(_.computePartition(batch, schema)))
+    }
+
+  /** Merges the states of two partitions, analyzer by analyzer. */
+  private[spark_data_quality] def merge(
+      analyzers: Vector[Analyzer],
+      a: Vector[AnalyzerState],
+      b: Vector[AnalyzerState],
+  ): Vector[AnalyzerState] =
+    analyzers.indices.toVector.map(i => analyzers(i).mergeUntyped(a(i), b(i)))
+
+  /** The column an analyzer reads, if any. */
+  private[spark_data_quality] def columnOf(analyzer: Analyzer): Option[String] = analyzer match {
+    case SizeAnalyzer                     => None
+    case CompletenessAnalyzer(column)     => Some(column)
+    case UniquenessAnalyzer(column, _)    => Some(column)
+    case MinAnalyzer(column)              => Some(column)
+    case MaxAnalyzer(column)              => Some(column)
+    case MeanAnalyzer(column)             => Some(column)
+    case PatternMatchAnalyzer(column, _)  => Some(column)
+    case IsContainedInAnalyzer(column, _) => Some(column)
+  }
+
+  /** Names each metric. Two patterns, or two sets, on one column get the same name from their
+    * analyzers, so the second becomes `patternMatch(column) #2`.
+    */
+  private def names(analyzers: Vector[Analyzer]): Map[Analyzer, String] =
+    analyzers
+      .groupBy(_.metricName)
+      .flatMap { case (name, same) =>
+        same.zipWithIndex.map { case (analyzer, i) =>
+          analyzer -> (if (i == 0) name else s"$name #${i + 1}")
         }
-    }
+      }
 
-    // Finalize metrics
-    val metricMap = LinkedHashMap.empty[String, Double]
-    for (idx <- analyzers.indices) {
-      val analyzer = analyzers(idx)
-      val value = analyzer.metricUntyped(mergedStates(idx))
-      metricMap.put(analyzer.metricName, value)
-    }
-    val computedMetrics = metricMap.toMap
+  /** Compares the metrics with the checks and with the history, and saves them. */
+  private[spark_data_quality] def evaluate(
+      analyzers: Vector[Analyzer],
+      values: Map[Analyzer, Double],
+      checks: Seq[Check],
+      repository: Option[MetricsRepository],
+      key: Option[ResultKey],
+      anomalyChecks: Seq[AnomalyCheck],
+  ): VerificationResult = {
+    val metricNames = names(analyzers)
+    val computedMetrics = values.map { case (analyzer, value) => metricNames(analyzer) -> value }
 
     // Evaluate standard checks
     val checkResultsBuilder = Vector.newBuilder[CheckResult]
@@ -153,10 +192,11 @@ object VerificationSuite {
 
     for (check <- checks) {
       val cResults = check.constraints.map { constraint =>
-        val value = computedMetrics(constraint.analyzer.metricName)
+        val value = values(constraint.analyzer)
         val passed = constraint.assertion(value)
         val cStatus = if (passed) ConstraintStatus.Success else ConstraintStatus.Failure
-        ConstraintResult(check.name, constraint.description, cStatus, value)
+        val description = s"${metricNames(constraint.analyzer)} ${constraint.assertion.description}"
+        ConstraintResult(check.name, description, cStatus, value)
       }
       val anyFailed = cResults.exists(_.status == ConstraintStatus.Failure)
       val chkStatus =

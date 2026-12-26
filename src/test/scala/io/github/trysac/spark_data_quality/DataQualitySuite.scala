@@ -456,4 +456,28 @@ class DataQualitySuite extends munit.FunSuite {
       assertEquals(err.code, "empty_dataset")
     }
   }
+
+  test("two patterns on the same column are two metrics") {
+    val schema = Schema(Vector("code" -> ColumnType.Text))
+    val rows = Vector("A1", "A2", "B1", "C1").map(v => Vector(Cell.Text(v)))
+    val check = Check(Level.Error, "codes")
+      .hasPattern("code", "[A-C][0-9]")
+      .hasPattern("code", "A[0-9]", Assertion.gte(0.75))
+    val result = VerificationSuite.run(InMemorySource(schema, rows), Seq(check))
+    assertEquals(
+      result.constraintResults.map(r => (r.constraint, r.value)),
+      Vector(("patternMatch(code) == 1.0", 1.0), ("patternMatch(code) #2 >= 0.75", 0.5)),
+    )
+    assertEquals(result.status, "Error")
+  }
+
+  test("a partition longer than a batch gives the same metrics") {
+    val schema = Schema(Vector("n" -> ColumnType.Int64))
+    val rows = Vector.tabulate(20_000)(i => Vector(Cell.Int64((i % 15_000).toLong)))
+    val check = Check(Level.Error, "n")
+      .hasSize(Assertion.eq(20_000.0))
+      .hasMax("n", Assertion.eq(14_999.0))
+      .hasUniqueness("n", Assertion.eq(0.5))
+    assertEquals(VerificationSuite.run(InMemorySource(schema, rows), Seq(check)).status, "Success")
+  }
 }

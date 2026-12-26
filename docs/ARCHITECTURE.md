@@ -15,11 +15,11 @@
 3. **Analyzers and Mergeable States (`Analyzer`, `AnalyzerState`)**
    - Every analyzer defines `State <: AnalyzerState`, `computePartition`, `zeroState`, `merge(a, b)`, and `metric(state)`.
    - `merge` is associative and commutative so partition states can be combined in any order or tree reduction without changing the result.
-   - `UniquenessAnalyzer` caps its frequency map at 1,000,000 distinct values (`state_too_large`) to bound heap consumption.
+   - Without Spark, `UniquenessAnalyzer` caps its frequency map at 1,000,000 distinct values (`state_too_large`) to bound heap consumption.
 
 4. **Verification Suite (`VerificationSuite`, `Check`, `Constraint`, `Assertion`)**
    - Collects all unique analyzers required by the requested checks and anomaly checks.
-   - Scans each partition once to compute per-partition states, merges them across partitions, and evaluates all assertions and historical anomaly strategies.
+   - Scans each partition once, 8,192 rows at a time, to compute per-partition states, merges them across partitions, and evaluates all assertions and historical anomaly strategies.
 
 5. **Metrics Repository and Anomaly Detection (`MetricsRepository`, `RelativeRateOfChange`, `ZScore`)**
    - `InMemoryMetricsRepository` stores up to `maxEntries = 10_000` timestamped `ResultKey` runs (`repository_full` on overflow).
@@ -27,3 +27,8 @@
 
 6. **Reporting (`Report`)**
    - `Report.toJson` and `Report.toMarkdown` sort metric keys lexicographically, preserve constraint declaration order, and round floating-point values to 4 decimal places with `RoundingMode.HALF_EVEN` for byte-identical output across runs.
+
+7. **Spark (`SparkVerification`)**
+   - Selects the columns that the checks name, casts them to the four cell types and runs the same analyzers with `mapPartitions`. The driver only receives the states.
+   - Uniqueness does not fit in that scheme, because its state is as large as the column: Spark computes it with a `groupBy`.
+   - `VerificationSuite` plans and evaluates for both engines, so a report does not depend on which one ran.

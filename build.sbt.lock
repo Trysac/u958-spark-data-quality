@@ -1,6 +1,6 @@
 {
   "lockVersion" : 1,
-  "timestamp" : "2026-11-17T06:49:57.215833746Z",
+  "timestamp" : "2026-12-26T13:45:15.003567014Z",
   "configurations" : [
     "compile",
     "optional",
@@ -10,6 +10,916 @@
     "test"
   ],
   "dependencies" : [
+    {
+      "org" : "at.yawk.lz4",
+      "name" : "lz4-java",
+      "version" : "1.11.4",
+      "artifacts" : [
+        {
+          "name" : "lz4-java.jar",
+          "hash" : "sha1:a27ccbac6c886771d3db36f91b144950bdb5082a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.clearspring.analytics",
+      "name" : "stream",
+      "version" : "2.9.8",
+      "artifacts" : [
+        {
+          "name" : "stream.jar",
+          "hash" : "sha1:5ef966e6c758c508c9076928d380108ae3f9843c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.esotericsoftware",
+      "name" : "kryo-shaded",
+      "version" : "4.0.3",
+      "artifacts" : [
+        {
+          "name" : "kryo-shaded.jar",
+          "hash" : "sha1:8fa9a4ad14fae2217b2f1efd51cb35dde2ee4e06"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.esotericsoftware",
+      "name" : "minlog",
+      "version" : "1.3.0",
+      "artifacts" : [
+        {
+          "name" : "minlog.jar",
+          "hash" : "sha1:ff07b5f1b01d2f92bb00a337f9a94873712f0827"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.fasterxml.jackson.core",
+      "name" : "jackson-annotations",
+      "version" : "2.21",
+      "artifacts" : [
+        {
+          "name" : "jackson-annotations.jar",
+          "hash" : "sha1:b1bc1868bf02dc0bd6c7836257a036a331005309"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.fasterxml.jackson.core",
+      "name" : "jackson-core",
+      "version" : "2.21.7",
+      "artifacts" : [
+        {
+          "name" : "jackson-core.jar",
+          "hash" : "sha1:5abfb904683e642f4a5458f2a78ab9308c7c5a46"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.fasterxml.jackson.core",
+      "name" : "jackson-databind",
+      "version" : "2.21.7",
+      "artifacts" : [
+        {
+          "name" : "jackson-databind.jar",
+          "hash" : "sha1:a2ebbc72e3092323f0f3defa786ff3bb0c47218c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.fasterxml.jackson.dataformat",
+      "name" : "jackson-dataformat-yaml",
+      "version" : "2.21.2",
+      "artifacts" : [
+        {
+          "name" : "jackson-dataformat-yaml.jar",
+          "hash" : "sha1:61694c28cd9661c97cf160c9858ec9658360ae71"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.fasterxml.jackson.datatype",
+      "name" : "jackson-datatype-jsr310",
+      "version" : "2.21.2",
+      "artifacts" : [
+        {
+          "name" : "jackson-datatype-jsr310.jar",
+          "hash" : "sha1:65b0cef8d997561541b7db6bbb1f6d42913b60e0"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.fasterxml.jackson.module",
+      "name" : "jackson-module-scala_2.13",
+      "version" : "2.21.2",
+      "artifacts" : [
+        {
+          "name" : "jackson-module-scala_2.13.jar",
+          "hash" : "sha1:8b52be04f2e3d106a6f6cacd267cc5febed927cb"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.github.luben",
+      "name" : "zstd-jni",
+      "version" : "1.5.7-7",
+      "artifacts" : [
+        {
+          "name" : "zstd-jni.jar",
+          "hash" : "sha1:f36a1a88f8f0e5f7f06aa99f23ea743cef49ded5"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.code.findbugs",
+      "name" : "jsr305",
+      "version" : "3.0.2",
+      "artifacts" : [
+        {
+          "name" : "jsr305.jar",
+          "hash" : "sha1:25ea2e8b0c338a877313bd4672d3fe056ea78f0d"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.code.gson",
+      "name" : "gson",
+      "version" : "2.13.2",
+      "artifacts" : [
+        {
+          "name" : "gson.jar",
+          "hash" : "sha1:48b8230771e573b54ce6e867a9001e75977fe78e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.crypto.tink",
+      "name" : "tink",
+      "version" : "1.20.0",
+      "artifacts" : [
+        {
+          "name" : "tink.jar",
+          "hash" : "sha1:f08a7fc141591e12efa9538037cc793df53317e0"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.errorprone",
+      "name" : "error_prone_annotations",
+      "version" : "2.50.0",
+      "artifacts" : [
+        {
+          "name" : "error_prone_annotations.jar",
+          "hash" : "sha1:74ba43e49ab1184d41634af2ef0047e82c4064b0"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.flatbuffers",
+      "name" : "flatbuffers-java",
+      "version" : "25.2.10",
+      "artifacts" : [
+        {
+          "name" : "flatbuffers-java.jar",
+          "hash" : "sha1:9bb1a149ec48588fc04a3d00a3cc4e0135273b4e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.guava",
+      "name" : "failureaccess",
+      "version" : "1.0.3",
+      "artifacts" : [
+        {
+          "name" : "failureaccess.jar",
+          "hash" : "sha1:aeaffd00d57023a2c947393ed251f0354f0985fc"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.guava",
+      "name" : "guava",
+      "version" : "33.7.2-jre",
+      "artifacts" : [
+        {
+          "name" : "guava.jar",
+          "hash" : "sha1:e70def5b06cfb109ea050de99870e79c8ce80dbc"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.guava",
+      "name" : "listenablefuture",
+      "version" : "9999.0-empty-to-avoid-conflict-with-guava",
+      "artifacts" : [
+        {
+          "name" : "listenablefuture.jar",
+          "hash" : "sha1:b421526c5f297295adef1c886e5246c39d4ac629"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.j2objc",
+      "name" : "j2objc-annotations",
+      "version" : "3.1",
+      "artifacts" : [
+        {
+          "name" : "j2objc-annotations.jar",
+          "hash" : "sha1:a892ca9507839bbdb900d64310ac98256cab992f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.google.protobuf",
+      "name" : "protobuf-java",
+      "version" : "4.33.5",
+      "artifacts" : [
+        {
+          "name" : "protobuf-java.jar",
+          "hash" : "sha1:ec5069e07936941fa67ab8f78242fb91262c3dd9"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.ibm.icu",
+      "name" : "icu4j",
+      "version" : "78.3",
+      "artifacts" : [
+        {
+          "name" : "icu4j.jar",
+          "hash" : "sha1:6a851a53bb1f25689fc418dcc8935b0d93580adf"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.ning",
+      "name" : "compress-lzf",
+      "version" : "1.2.0",
+      "artifacts" : [
+        {
+          "name" : "compress-lzf.jar",
+          "hash" : "sha1:bb5293c6572877b0f23df46c818fa6eebed44edb"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.thoughtworks.paranamer",
+      "name" : "paranamer",
+      "version" : "2.8.3",
+      "artifacts" : [
+        {
+          "name" : "paranamer.jar",
+          "hash" : "sha1:75ae4eb129574b7fc0df5fa8808d7ed625be815d"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.twitter",
+      "name" : "chill-java",
+      "version" : "0.10.0",
+      "artifacts" : [
+        {
+          "name" : "chill-java.jar",
+          "hash" : "sha1:0fd2eb52afd9ab4337c9e51823f41ad8916e6976"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.twitter",
+      "name" : "chill_2.13",
+      "version" : "0.10.0",
+      "artifacts" : [
+        {
+          "name" : "chill_2.13.jar",
+          "hash" : "sha1:764f2844ce1c7033869e069dc7cfe3f9682d175f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "com.univocity",
+      "name" : "univocity-parsers",
+      "version" : "2.9.1",
+      "artifacts" : [
+        {
+          "name" : "univocity-parsers.jar",
+          "hash" : "sha1:081827d186e42129f23c3f1e002b757ad4b4e769"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "commons-codec",
+      "name" : "commons-codec",
+      "version" : "1.22.0",
+      "artifacts" : [
+        {
+          "name" : "commons-codec.jar",
+          "hash" : "sha1:6b3eb4beb7058c2a638f5f17bcb388649fd339dd"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "commons-io",
+      "name" : "commons-io",
+      "version" : "2.22.0",
+      "artifacts" : [
+        {
+          "name" : "commons-io.jar",
+          "hash" : "sha1:5b1e18bc0ad651ed878029d83f88d9c8189fd51e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "commons-logging",
+      "name" : "commons-logging",
+      "version" : "1.3.0",
+      "artifacts" : [
+        {
+          "name" : "commons-logging.jar",
+          "hash" : "sha1:f5e064b541f5c5fbc5e4fb49c4e8cd4eabb3afd6"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.airlift",
+      "name" : "aircompressor",
+      "version" : "2.0.3",
+      "artifacts" : [
+        {
+          "name" : "aircompressor.jar",
+          "hash" : "sha1:d7032ede4ff2c124d4913807ebd6868af66f1721"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.dropwizard.metrics",
+      "name" : "metrics-core",
+      "version" : "4.2.37",
+      "artifacts" : [
+        {
+          "name" : "metrics-core.jar",
+          "hash" : "sha1:2d7ecb8e2b4d292c7eb87ab28cda586cb9773056"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.dropwizard.metrics",
+      "name" : "metrics-graphite",
+      "version" : "4.2.37",
+      "artifacts" : [
+        {
+          "name" : "metrics-graphite.jar",
+          "hash" : "sha1:53fa874fc0a745920ba858c9390b24e93f718054"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.dropwizard.metrics",
+      "name" : "metrics-jmx",
+      "version" : "4.2.37",
+      "artifacts" : [
+        {
+          "name" : "metrics-jmx.jar",
+          "hash" : "sha1:f02940396e411d70b529b6b4f46f26f4bffb5b5d"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.dropwizard.metrics",
+      "name" : "metrics-json",
+      "version" : "4.2.37",
+      "artifacts" : [
+        {
+          "name" : "metrics-json.jar",
+          "hash" : "sha1:b7df85b601ad52996081daea3c63a85442377b09"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.dropwizard.metrics",
+      "name" : "metrics-jvm",
+      "version" : "4.2.37",
+      "artifacts" : [
+        {
+          "name" : "metrics-jvm.jar",
+          "hash" : "sha1:0032bf66fbf022637715f52a82ae3f8cbce13e91"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-all",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-all.jar",
+          "hash" : "sha1:794f7e1992a8a956fc11f2983e928142e608cf62"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-buffer",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-buffer.jar",
+          "hash" : "sha1:daba397ff4ce7b22f6ac1e1f419e6e7754c135be"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec.jar",
+          "hash" : "sha1:87cf7956788d6cb451f5018fdd2b0973c9fdcc47"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec-base",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec-base.jar",
+          "hash" : "sha1:7034de26b574322f365c790b9d6eb0634edab854"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec-compression",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec-compression.jar",
+          "hash" : "sha1:ac6829387c962174e2efbcc94e833c9524ca1459"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec-dns",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec-dns.jar",
+          "hash" : "sha1:300fd8d673cf801b36bfae0f2557d46ebc9658e5"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec-http",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec-http.jar",
+          "hash" : "sha1:67610763a8f351161a9bad705a83e9a96a49e92f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec-http2",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec-http2.jar",
+          "hash" : "sha1:cf440d723f9679df95a1c5b89dbff8867deee41e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-codec-socks",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-codec-socks.jar",
+          "hash" : "sha1:ff173f7fff8473232eaa89a915d75af38b2bef48"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-common",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-common.jar",
+          "hash" : "sha1:57fa9e9af0bf70530e2fe1c8c8d6138f9167cf7a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-handler",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-handler.jar",
+          "hash" : "sha1:ed53dae90d09306b42bc886fa292510abdf5c5dc"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-handler-proxy",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-handler-proxy.jar",
+          "hash" : "sha1:17f50f65e784e1cc2ddc5bbe30fdaa1193f93265"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-resolver",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-resolver.jar",
+          "hash" : "sha1:6cba9d93bb06297cef0b7ac34e3873b6a25b4e3b"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-resolver-dns",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-resolver-dns.jar",
+          "hash" : "sha1:1f42702711fab2b44e8aa8be4ccbd23441ea9024"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-tcnative-boringssl-static",
+      "version" : "2.0.76.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-tcnative-boringssl-static.jar",
+          "hash" : "sha1:670239ee4fa7e8411529214953c6fbacd1746497"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-tcnative-classes",
+      "version" : "2.0.76.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-tcnative-classes.jar",
+          "hash" : "sha1:a665f74e074b9e53eed83910bc97bb90eab7d24f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-transport",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-transport.jar",
+          "hash" : "sha1:34335dc106caa0aefc242900d38ade65c8de64f4"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-transport-classes-epoll",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-transport-classes-epoll.jar",
+          "hash" : "sha1:ac30be5ef672aa7a213c7753ed803eeaf2943783"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-transport-classes-kqueue",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-transport-classes-kqueue.jar",
+          "hash" : "sha1:e846f5e2b9d479059091e41fe133a2db8288a8f3"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-transport-native-epoll",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-transport-native-epoll.jar",
+          "hash" : "sha1:42760eca3980182e1f61667db3d70f93a98aa7d6"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-transport-native-kqueue",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-transport-native-kqueue.jar",
+          "hash" : "sha1:388492c63d5e2de1e5368ee04f420f3475564388"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "io.netty",
+      "name" : "netty-transport-native-unix-common",
+      "version" : "4.2.17.Final",
+      "artifacts" : [
+        {
+          "name" : "netty-transport-native-unix-common.jar",
+          "hash" : "sha1:c404f2366b51136d4a2fde678eec95be6d10ca16"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "jakarta.annotation",
+      "name" : "jakarta.annotation-api",
+      "version" : "2.1.1",
+      "artifacts" : [
+        {
+          "name" : "jakarta.annotation-api.jar",
+          "hash" : "sha1:48b9bda22b091b1f48b13af03fe36db3be6e1ae3"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "jakarta.inject",
+      "name" : "jakarta.inject-api",
+      "version" : "2.0.1",
+      "artifacts" : [
+        {
+          "name" : "jakarta.inject-api.jar",
+          "hash" : "sha1:4c28afe1991a941d7702fe1362c365f0a8641d1e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "jakarta.servlet",
+      "name" : "jakarta.servlet-api",
+      "version" : "6.0.0",
+      "artifacts" : [
+        {
+          "name" : "jakarta.servlet-api.jar",
+          "hash" : "sha1:abecc699286e65035ebba9844c03931357a6a963"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "jakarta.validation",
+      "name" : "jakarta.validation-api",
+      "version" : "3.0.2",
+      "artifacts" : [
+        {
+          "name" : "jakarta.validation-api.jar",
+          "hash" : "sha1:92b6631659ba35ca09e44874d3eb936edfeee532"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "jakarta.ws.rs",
+      "name" : "jakarta.ws.rs-api",
+      "version" : "3.1.0",
+      "artifacts" : [
+        {
+          "name" : "jakarta.ws.rs-api.jar",
+          "hash" : "sha1:15ce10d249a38865b58fc39521f10f29ab0e3363"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "javax.annotation",
+      "name" : "javax.annotation-api",
+      "version" : "1.3.2",
+      "artifacts" : [
+        {
+          "name" : "javax.annotation-api.jar",
+          "hash" : "sha1:934c04d3cfef185a8008e7bf34331b79730a9d43"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "javax.servlet",
+      "name" : "javax.servlet-api",
+      "version" : "4.0.1",
+      "artifacts" : [
+        {
+          "name" : "javax.servlet-api.jar",
+          "hash" : "sha1:a27082684a2ff0bf397666c3943496c44541d1ca"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
     {
       "org" : "junit",
       "name" : "junit",
@@ -22,6 +932,1098 @@
       ],
       "configurations" : [
         "test"
+      ]
+    },
+    {
+      "org" : "net.razorvine",
+      "name" : "pickle",
+      "version" : "1.5",
+      "artifacts" : [
+        {
+          "name" : "pickle.jar",
+          "hash" : "sha1:40c199d316db0e24bd93d349a35fb425045661e9"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "net.sf.py4j",
+      "name" : "py4j",
+      "version" : "0.10.9.9",
+      "artifacts" : [
+        {
+          "name" : "py4j.jar",
+          "hash" : "sha1:801fc9ed56ae8052805b86cb9c459257a633e75e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.antlr",
+      "name" : "antlr4-runtime",
+      "version" : "4.13.1",
+      "artifacts" : [
+        {
+          "name" : "antlr4-runtime.jar",
+          "hash" : "sha1:17125bae1d965624e265ef49552f6465a2bfa307"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.arrow",
+      "name" : "arrow-compression",
+      "version" : "19.0.0",
+      "artifacts" : [
+        {
+          "name" : "arrow-compression.jar",
+          "hash" : "sha1:cc48d7b8738d9feee32c65059c7b6df724a87e7c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.arrow",
+      "name" : "arrow-format",
+      "version" : "19.0.0",
+      "artifacts" : [
+        {
+          "name" : "arrow-format.jar",
+          "hash" : "sha1:7e0ac19498add7a9303b8e7f27f86d7bac4a1ec0"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.arrow",
+      "name" : "arrow-memory-core",
+      "version" : "19.0.0",
+      "artifacts" : [
+        {
+          "name" : "arrow-memory-core.jar",
+          "hash" : "sha1:eaa0a61d89eda28d4c9154af65f31ea0493f9658"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.arrow",
+      "name" : "arrow-memory-netty",
+      "version" : "19.0.0",
+      "artifacts" : [
+        {
+          "name" : "arrow-memory-netty.jar",
+          "hash" : "sha1:6abc64b714648c03a2ade61215929d20a60d00de"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.arrow",
+      "name" : "arrow-memory-netty-buffer-patch",
+      "version" : "19.0.0",
+      "artifacts" : [
+        {
+          "name" : "arrow-memory-netty-buffer-patch.jar",
+          "hash" : "sha1:111541208173c7341672b21e0e64bafe39f7f254"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.arrow",
+      "name" : "arrow-vector",
+      "version" : "19.0.0",
+      "artifacts" : [
+        {
+          "name" : "arrow-vector.jar",
+          "hash" : "sha1:cd60b56e316705f466380cf93b2b37d637e1a552"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.avro",
+      "name" : "avro",
+      "version" : "1.12.1",
+      "artifacts" : [
+        {
+          "name" : "avro.jar",
+          "hash" : "sha1:1c6294ac1d67ce396f51827c87ba2e01de304500"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.avro",
+      "name" : "avro-ipc",
+      "version" : "1.12.1",
+      "artifacts" : [
+        {
+          "name" : "avro-ipc.jar",
+          "hash" : "sha1:010891b0d5aca1bacfaea1486350439941a72e80"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.avro",
+      "name" : "avro-mapred",
+      "version" : "1.12.1",
+      "artifacts" : [
+        {
+          "name" : "avro-mapred.jar",
+          "hash" : "sha1:4b11d31fdc87f6240b573cb2a68fe6dead007650"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.commons",
+      "name" : "commons-collections4",
+      "version" : "4.5.0",
+      "artifacts" : [
+        {
+          "name" : "commons-collections4.jar",
+          "hash" : "sha1:e5cf89f0c6e132fc970bd9a465fdcb8dbe94f75a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.commons",
+      "name" : "commons-compress",
+      "version" : "1.28.0",
+      "artifacts" : [
+        {
+          "name" : "commons-compress.jar",
+          "hash" : "sha1:e482f2c7a88dac3c497e96aa420b6a769f59c8d7"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.commons",
+      "name" : "commons-crypto",
+      "version" : "1.1.0",
+      "artifacts" : [
+        {
+          "name" : "commons-crypto.jar",
+          "hash" : "sha1:4a8b4caa84032a0f1f1dad16875820a4f37524b7"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.commons",
+      "name" : "commons-lang3",
+      "version" : "3.20.0",
+      "artifacts" : [
+        {
+          "name" : "commons-lang3.jar",
+          "hash" : "sha1:65897b3e5731220962e659e001904af3c3cbeba9"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.commons",
+      "name" : "commons-math3",
+      "version" : "3.6.1",
+      "artifacts" : [
+        {
+          "name" : "commons-math3.jar",
+          "hash" : "sha1:e4ba98f1d4b3c80ec46392f25e094a6a2e58fcbf"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.commons",
+      "name" : "commons-text",
+      "version" : "1.15.0",
+      "artifacts" : [
+        {
+          "name" : "commons-text.jar",
+          "hash" : "sha1:9899093aa40f0199d6c39b131b8f087cdb37e399"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.curator",
+      "name" : "curator-client",
+      "version" : "5.9.0",
+      "artifacts" : [
+        {
+          "name" : "curator-client.jar",
+          "hash" : "sha1:220a0d2f5af16f1df2388741f7640d206f56e60c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.curator",
+      "name" : "curator-framework",
+      "version" : "5.9.0",
+      "artifacts" : [
+        {
+          "name" : "curator-framework.jar",
+          "hash" : "sha1:fe8d516d75dc00a49a7a37764d7fb9b2ea8a1129"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.curator",
+      "name" : "curator-recipes",
+      "version" : "5.9.0",
+      "artifacts" : [
+        {
+          "name" : "curator-recipes.jar",
+          "hash" : "sha1:4ddd58155916ce7a26073087ce4c1a58c8397eff"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.datasketches",
+      "name" : "datasketches-java",
+      "version" : "6.2.0",
+      "artifacts" : [
+        {
+          "name" : "datasketches-java.jar",
+          "hash" : "sha1:18dae2764002081c26c5a1ec9e691162cd0853a8"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.datasketches",
+      "name" : "datasketches-memory",
+      "version" : "3.0.2",
+      "artifacts" : [
+        {
+          "name" : "datasketches-memory.jar",
+          "hash" : "sha1:af230826edc1f83e2fd058a94342e49dcc13941f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.hadoop",
+      "name" : "hadoop-client-api",
+      "version" : "3.5.0",
+      "artifacts" : [
+        {
+          "name" : "hadoop-client-api.jar",
+          "hash" : "sha1:ea75bd5b918d328e1255ec6e2db2955f2c3f55f0"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.hadoop",
+      "name" : "hadoop-client-runtime",
+      "version" : "3.5.0",
+      "artifacts" : [
+        {
+          "name" : "hadoop-client-runtime.jar",
+          "hash" : "sha1:f4e41b696b6e49be562df9df78f1e67659951870"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.hive",
+      "name" : "hive-storage-api",
+      "version" : "2.8.1",
+      "artifacts" : [
+        {
+          "name" : "hive-storage-api.jar",
+          "hash" : "sha1:4b151bcdfe290542f27a442ed09be99f815f88e8"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.ivy",
+      "name" : "ivy",
+      "version" : "2.5.3",
+      "artifacts" : [
+        {
+          "name" : "ivy.jar",
+          "hash" : "sha1:163b4d6b330cd4590a05f3e97a6eb8bf5b54665e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.logging.log4j",
+      "name" : "log4j-1.2-api",
+      "version" : "2.25.4",
+      "artifacts" : [
+        {
+          "name" : "log4j-1.2-api.jar",
+          "hash" : "sha1:351888743c1d0f7c9ec97a909ff2f7901f77df63"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.logging.log4j",
+      "name" : "log4j-api",
+      "version" : "2.25.5",
+      "artifacts" : [
+        {
+          "name" : "log4j-api.jar",
+          "hash" : "sha1:6c80ea65e41f7858f7e15cb390c98c36167c7b3a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.logging.log4j",
+      "name" : "log4j-core",
+      "version" : "2.25.5",
+      "artifacts" : [
+        {
+          "name" : "log4j-core.jar",
+          "hash" : "sha1:c194a13e18b0a36014e867d2d323b989bf212151"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.logging.log4j",
+      "name" : "log4j-layout-template-json",
+      "version" : "2.25.4",
+      "artifacts" : [
+        {
+          "name" : "log4j-layout-template-json.jar",
+          "hash" : "sha1:abd87d615909a67e92b8ba6a4740fb2891533627"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.logging.log4j",
+      "name" : "log4j-slf4j2-impl",
+      "version" : "2.25.4",
+      "artifacts" : [
+        {
+          "name" : "log4j-slf4j2-impl.jar",
+          "hash" : "sha1:052a8e43b29eee3b9d6cd9bad696f5d2284d7053"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.orc",
+      "name" : "orc-core",
+      "version" : "2.3.0",
+      "artifacts" : [
+        {
+          "name" : "orc-core.jar",
+          "hash" : "sha1:d3afb9945adef7f73c576e35cfa8933af3a122ac"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.orc",
+      "name" : "orc-format",
+      "version" : "1.1.1",
+      "artifacts" : [
+        {
+          "name" : "orc-format.jar",
+          "hash" : "sha1:c88ccce44a5ebcb6d2b7948efdcebb903a9131c8"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.orc",
+      "name" : "orc-mapreduce",
+      "version" : "2.3.0",
+      "artifacts" : [
+        {
+          "name" : "orc-mapreduce.jar",
+          "hash" : "sha1:bbc76d01114805a7506189992299ed7b18bf3f6c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.orc",
+      "name" : "orc-shims",
+      "version" : "2.3.0",
+      "artifacts" : [
+        {
+          "name" : "orc-shims.jar",
+          "hash" : "sha1:872f8cc8e248a020ccaf3d6f86f9f6e6a6cc316e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.parquet",
+      "name" : "parquet-column",
+      "version" : "1.17.0",
+      "artifacts" : [
+        {
+          "name" : "parquet-column.jar",
+          "hash" : "sha1:c776925bc0d1466b4f5eaf7ba375c3ba6d9eaa2e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.parquet",
+      "name" : "parquet-common",
+      "version" : "1.17.0",
+      "artifacts" : [
+        {
+          "name" : "parquet-common.jar",
+          "hash" : "sha1:832fbdbe4bb4ba066e8f0f5d896c7c57da13ecff"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.parquet",
+      "name" : "parquet-encoding",
+      "version" : "1.17.0",
+      "artifacts" : [
+        {
+          "name" : "parquet-encoding.jar",
+          "hash" : "sha1:a73ef96585b6b654b3f25dd12bcd5812284e753a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.parquet",
+      "name" : "parquet-format-structures",
+      "version" : "1.17.0",
+      "artifacts" : [
+        {
+          "name" : "parquet-format-structures.jar",
+          "hash" : "sha1:fcb37419c5b7f1075b648d80b5c480c02a69057e"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.parquet",
+      "name" : "parquet-hadoop",
+      "version" : "1.17.0",
+      "artifacts" : [
+        {
+          "name" : "parquet-hadoop.jar",
+          "hash" : "sha1:8a4967433a30998f834405b57aa034e21980c723"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.parquet",
+      "name" : "parquet-jackson",
+      "version" : "1.17.0",
+      "artifacts" : [
+        {
+          "name" : "parquet-jackson.jar",
+          "hash" : "sha1:4575b219744e3dd5a037ab489b8de7b2a5bcc040"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-catalyst_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-catalyst_2.13.jar",
+          "hash" : "sha1:20132dd72bb907ed171f7cf76991526fe0669590"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-common-utils-java_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-common-utils-java_2.13.jar",
+          "hash" : "sha1:3bdf547e1b9bf85d2670452489ac1a20c7da3b72"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-common-utils_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-common-utils_2.13.jar",
+          "hash" : "sha1:4deb3dfb9a54bf9c0375aa02296518584dffdb20"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-config_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-config_2.13.jar",
+          "hash" : "sha1:32ed1c6638b1f8dff3c305080e14df7c95f037cb"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-core_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-core_2.13.jar",
+          "hash" : "sha1:ad7b490d5046ac5ae6c2a66298e8617daf8b7456"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-kvstore_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-kvstore_2.13.jar",
+          "hash" : "sha1:100a73659ca2d9d11d6e4a5b069ee253fd771aec"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-launcher_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-launcher_2.13.jar",
+          "hash" : "sha1:b1dfe169c983b803ee8afddcedcf867d47796698"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-network-common_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-network-common_2.13.jar",
+          "hash" : "sha1:06ae2d185577b79e8796cd5314e0824e124b6307"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-network-shuffle_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-network-shuffle_2.13.jar",
+          "hash" : "sha1:e2913a36c00983243930d55ef22247c6d50a4b0a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-sketch_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-sketch_2.13.jar",
+          "hash" : "sha1:6de05f434f79ef6198a47cb358e723e270f8c317"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-sql-api_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-sql-api_2.13.jar",
+          "hash" : "sha1:c8a76c6ecbfcba3b5be0e239da592ad44593d2a7"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-sql_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-sql_2.13.jar",
+          "hash" : "sha1:671b8318f66dd9b804db6bcd5ec87c675692062f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-tags_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-tags_2.13.jar",
+          "hash" : "sha1:d1299f3df5dd8b0f40bdd131cac555c5dc31e224"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-udf-worker-core_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-udf-worker-core_2.13.jar",
+          "hash" : "sha1:91c80dd79b150d09060ff8c82270d649abfb33bd"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-udf-worker-proto_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-udf-worker-proto_2.13.jar",
+          "hash" : "sha1:087f8e5c610c27c02f2dd8a8a0178960c48f0c23"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-unsafe_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-unsafe_2.13.jar",
+          "hash" : "sha1:7d748c7455cabb2954dfa93b024d921673f20a42"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.spark",
+      "name" : "spark-variant_2.13",
+      "version" : "4.3.0",
+      "artifacts" : [
+        {
+          "name" : "spark-variant_2.13.jar",
+          "hash" : "sha1:231ab55a27c8fc44a35001d355ba5e34d074818d"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.ws.xmlschema",
+      "name" : "xmlschema-core",
+      "version" : "2.3.1",
+      "artifacts" : [
+        {
+          "name" : "xmlschema-core.jar",
+          "hash" : "sha1:5a83fc4e79d128f38c9e32138537060678151759"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.xbean",
+      "name" : "xbean-asm9-shaded",
+      "version" : "4.30",
+      "artifacts" : [
+        {
+          "name" : "xbean-asm9-shaded.jar",
+          "hash" : "sha1:34d1d3e18f82ee38e040b654dbe9bf62d9f0f658"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.yetus",
+      "name" : "audience-annotations",
+      "version" : "0.12.0",
+      "artifacts" : [
+        {
+          "name" : "audience-annotations.jar",
+          "hash" : "sha1:e0efa60318229590103e31c69ebdaae56d903644"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.zookeeper",
+      "name" : "zookeeper",
+      "version" : "3.9.5",
+      "artifacts" : [
+        {
+          "name" : "zookeeper.jar",
+          "hash" : "sha1:4f091e2a604d7c6a818ac2a7169e3bad5a5441dc"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.apache.zookeeper",
+      "name" : "zookeeper-jute",
+      "version" : "3.9.5",
+      "artifacts" : [
+        {
+          "name" : "zookeeper-jute.jar",
+          "hash" : "sha1:20135d3521579fd7382fed744f6b74241ecb5b73"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.codehaus.janino",
+      "name" : "commons-compiler",
+      "version" : "3.1.9",
+      "artifacts" : [
+        {
+          "name" : "commons-compiler.jar",
+          "hash" : "sha1:f0d70bb319e9339aea90a8665693e69848acc598"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.codehaus.janino",
+      "name" : "janino",
+      "version" : "3.1.9",
+      "artifacts" : [
+        {
+          "name" : "janino.jar",
+          "hash" : "sha1:536fb0c44627faae32ca7a8a24734f4aab38c878"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.fusesource.leveldbjni",
+      "name" : "leveldbjni-all",
+      "version" : "1.8",
+      "artifacts" : [
+        {
+          "name" : "leveldbjni-all.jar",
+          "hash" : "sha1:707350a2eeb1fa2ed77a32ddb3893ed308e941db"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.hk2",
+      "name" : "hk2-api",
+      "version" : "3.0.6",
+      "artifacts" : [
+        {
+          "name" : "hk2-api.jar",
+          "hash" : "sha1:5a5152dea2c43384f5c07985eb27140134074ecb"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.hk2",
+      "name" : "hk2-locator",
+      "version" : "3.0.6",
+      "artifacts" : [
+        {
+          "name" : "hk2-locator.jar",
+          "hash" : "sha1:92d5c92c9f23bea4b8681c6f8d6ba3d708619f81"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.hk2",
+      "name" : "hk2-utils",
+      "version" : "3.0.6",
+      "artifacts" : [
+        {
+          "name" : "hk2-utils.jar",
+          "hash" : "sha1:b3187d0673c0fd52de197e52c62545c34d4eda29"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.hk2",
+      "name" : "osgi-resource-locator",
+      "version" : "1.0.3",
+      "artifacts" : [
+        {
+          "name" : "osgi-resource-locator.jar",
+          "hash" : "sha1:de3b21279df7e755e38275137539be5e2c80dd58"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.hk2.external",
+      "name" : "aopalliance-repackaged",
+      "version" : "3.0.6",
+      "artifacts" : [
+        {
+          "name" : "aopalliance-repackaged.jar",
+          "hash" : "sha1:e3c3f17b649c97155640616026bd32b1043b3c1d"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.jersey.containers",
+      "name" : "jersey-container-servlet",
+      "version" : "3.1.11",
+      "artifacts" : [
+        {
+          "name" : "jersey-container-servlet.jar",
+          "hash" : "sha1:ce07cde6cbed8e612a605da0a0978417688d4c48"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.jersey.containers",
+      "name" : "jersey-container-servlet-core",
+      "version" : "3.1.11",
+      "artifacts" : [
+        {
+          "name" : "jersey-container-servlet-core.jar",
+          "hash" : "sha1:1ed90ffac6a6cfd9a496a3a8002dc0b2037470c4"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.jersey.core",
+      "name" : "jersey-client",
+      "version" : "3.1.11",
+      "artifacts" : [
+        {
+          "name" : "jersey-client.jar",
+          "hash" : "sha1:d33fa8450c53b5d4c3405e9fecdf68e8d190af64"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.jersey.core",
+      "name" : "jersey-common",
+      "version" : "3.1.11",
+      "artifacts" : [
+        {
+          "name" : "jersey-common.jar",
+          "hash" : "sha1:058cea05a20223bc23ffd96ade81536d61a26ac3"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.jersey.core",
+      "name" : "jersey-server",
+      "version" : "3.1.11",
+      "artifacts" : [
+        {
+          "name" : "jersey-server.jar",
+          "hash" : "sha1:b65a67a4ce399063cd88107b360d210d434f1e9a"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.glassfish.jersey.inject",
+      "name" : "jersey-hk2",
+      "version" : "3.1.11",
+      "artifacts" : [
+        {
+          "name" : "jersey-hk2.jar",
+          "hash" : "sha1:3f51dfcd27ed8a773eb42f0317c9a4de07328d07"
+        }
+      ],
+      "configurations" : [
+        "provided"
       ]
     },
     {
@@ -39,6 +2041,132 @@
       ]
     },
     {
+      "org" : "org.javassist",
+      "name" : "javassist",
+      "version" : "3.30.2-GA",
+      "artifacts" : [
+        {
+          "name" : "javassist.jar",
+          "hash" : "sha1:284580b5e42dfa1b8267058566435d9e93fae7f7"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.json4s",
+      "name" : "json4s-ast_2.13",
+      "version" : "4.0.7",
+      "artifacts" : [
+        {
+          "name" : "json4s-ast_2.13.jar",
+          "hash" : "sha1:ed5f5779d939cd30b052adfef049032491bb258c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.json4s",
+      "name" : "json4s-core_2.13",
+      "version" : "4.0.7",
+      "artifacts" : [
+        {
+          "name" : "json4s-core_2.13.jar",
+          "hash" : "sha1:309c43ab95fb94afe085aed2591e47771c78cec9"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.json4s",
+      "name" : "json4s-jackson-core_2.13",
+      "version" : "4.0.7",
+      "artifacts" : [
+        {
+          "name" : "json4s-jackson-core_2.13.jar",
+          "hash" : "sha1:049e54efa393e5be7bbc2294e5a45099a09a88bb"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.json4s",
+      "name" : "json4s-jackson_2.13",
+      "version" : "4.0.7",
+      "artifacts" : [
+        {
+          "name" : "json4s-jackson_2.13.jar",
+          "hash" : "sha1:ea98516a3c0001a02ebabdc7dc57a865a609acb2"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.json4s",
+      "name" : "json4s-scalap_2.13",
+      "version" : "4.0.7",
+      "artifacts" : [
+        {
+          "name" : "json4s-scalap_2.13.jar",
+          "hash" : "sha1:2a5f4082412c102cea496250491155ed7c8a56ec"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.jspecify",
+      "name" : "jspecify",
+      "version" : "1.0.1",
+      "artifacts" : [
+        {
+          "name" : "jspecify.jar",
+          "hash" : "sha1:3d60fd98eb8ade73004f4195c37b6317e02cf3d7"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.locationtech.jts",
+      "name" : "jts-core",
+      "version" : "1.20.0",
+      "artifacts" : [
+        {
+          "name" : "jts-core.jar",
+          "hash" : "sha1:25b72c9548a328cb1aea8a6b89d710a31ade5403"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.objenesis",
+      "name" : "objenesis",
+      "version" : "3.5",
+      "artifacts" : [
+        {
+          "name" : "objenesis.jar",
+          "hash" : "sha1:848ebc672f1e42d62c9357bd0882374c4e21895f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
       "org" : "org.portable-scala",
       "name" : "portable-scala-reflect_2.13",
       "version" : "1.1.3",
@@ -50,6 +2178,48 @@
       ],
       "configurations" : [
         "test"
+      ]
+    },
+    {
+      "org" : "org.roaringbitmap",
+      "name" : "RoaringBitmap",
+      "version" : "1.6.10",
+      "artifacts" : [
+        {
+          "name" : "RoaringBitmap.jar",
+          "hash" : "sha1:373b5971a6e4ab7c8a0ca7517db51848d39ed501"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.rocksdb",
+      "name" : "rocksdbjni",
+      "version" : "9.8.4",
+      "artifacts" : [
+        {
+          "name" : "rocksdbjni.jar",
+          "hash" : "sha1:1cb5c057d3f76feb98e75e22df57dd4fd1d05976"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.scala-lang",
+      "name" : "scala-library",
+      "version" : "2.13.18",
+      "artifacts" : [
+        {
+          "name" : "scala-library.jar",
+          "hash" : "sha1:eb2086988c25b08705472cc750654570900362e5"
+        }
+      ],
+      "configurations" : [
+        "provided"
       ]
     },
     {
@@ -70,6 +2240,20 @@
     },
     {
       "org" : "org.scala-lang",
+      "name" : "scala-reflect",
+      "version" : "2.13.18",
+      "artifacts" : [
+        {
+          "name" : "scala-reflect.jar",
+          "hash" : "sha1:674f3bd39f5c528d575da69c42a5dff772b9b75c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.scala-lang",
       "name" : "scala3-library_3",
       "version" : "3.9.0",
       "artifacts" : [
@@ -82,6 +2266,48 @@
         "compile",
         "runtime",
         "test"
+      ]
+    },
+    {
+      "org" : "org.scala-lang.modules",
+      "name" : "scala-parallel-collections_2.13",
+      "version" : "1.2.0",
+      "artifacts" : [
+        {
+          "name" : "scala-parallel-collections_2.13.jar",
+          "hash" : "sha1:ef79a2a89674427d67fa5912038b262abe7b40da"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.scala-lang.modules",
+      "name" : "scala-parser-combinators_2.13",
+      "version" : "2.4.0",
+      "artifacts" : [
+        {
+          "name" : "scala-parser-combinators_2.13.jar",
+          "hash" : "sha1:4c21da00e1416078ba0bf4a2be63aa86de92753c"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.scala-lang.modules",
+      "name" : "scala-xml_2.13",
+      "version" : "2.4.0",
+      "artifacts" : [
+        {
+          "name" : "scala-xml_2.13.jar",
+          "hash" : "sha1:4f0035ffe0d47a93d98ac75781bb7eecb8d9e658"
+        }
+      ],
+      "configurations" : [
+        "provided"
       ]
     },
     {
@@ -166,6 +2392,132 @@
       ],
       "configurations" : [
         "test"
+      ]
+    },
+    {
+      "org" : "org.slf4j",
+      "name" : "jcl-over-slf4j",
+      "version" : "2.0.17",
+      "artifacts" : [
+        {
+          "name" : "jcl-over-slf4j.jar",
+          "hash" : "sha1:76ea503eb688f06556a9ba69995d7eab63e34531"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.slf4j",
+      "name" : "jul-to-slf4j",
+      "version" : "2.0.17",
+      "artifacts" : [
+        {
+          "name" : "jul-to-slf4j.jar",
+          "hash" : "sha1:524cb6ccc2b68a57604750e1ab8b13b5a786a6aa"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.slf4j",
+      "name" : "slf4j-api",
+      "version" : "2.0.17",
+      "artifacts" : [
+        {
+          "name" : "slf4j-api.jar",
+          "hash" : "sha1:d9e58ac9c7779ba3bf8142aff6c830617a7fe60f"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.spark-project.spark",
+      "name" : "unused",
+      "version" : "1.0.0",
+      "artifacts" : [
+        {
+          "name" : "unused.jar",
+          "hash" : "sha1:205fe37a2fade6ce6dfcf8eff57ed21a4a1c22af"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.threeten",
+      "name" : "threeten-extra",
+      "version" : "1.8.0",
+      "artifacts" : [
+        {
+          "name" : "threeten-extra.jar",
+          "hash" : "sha1:d3b1ac7e361b642132e529f562622aac7dfea752"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.tukaani",
+      "name" : "xz",
+      "version" : "1.12",
+      "artifacts" : [
+        {
+          "name" : "xz.jar",
+          "hash" : "sha1:bb9703ba3753ab8665f65e6a25b3ddc7b09b1caf"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.xerial.snappy",
+      "name" : "snappy-java",
+      "version" : "1.1.10.9",
+      "artifacts" : [
+        {
+          "name" : "snappy-java.jar",
+          "hash" : "sha1:f6afcbfe4017d6076a6d40d644c0c0ace886483d"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "org.yaml",
+      "name" : "snakeyaml",
+      "version" : "2.5",
+      "artifacts" : [
+        {
+          "name" : "snakeyaml.jar",
+          "hash" : "sha1:2d53ddec134280cb384c1e35d094e5f71c1f2316"
+        }
+      ],
+      "configurations" : [
+        "provided"
+      ]
+    },
+    {
+      "org" : "oro",
+      "name" : "oro",
+      "version" : "2.0.8",
+      "artifacts" : [
+        {
+          "name" : "oro.jar",
+          "hash" : "sha1:5592374f834645c4ae250f4c9fbb314c9369d698"
+        }
+      ],
+      "configurations" : [
+        "provided"
       ]
     }
   ]

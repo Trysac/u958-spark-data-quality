@@ -7,11 +7,12 @@ Provide an engine-independent, Deequ-style data quality engine in Scala 3, featu
 ## Scope
 
 - The public API as documented, including: `Analyzer`, `Check`, `Assertion`, `VerificationSuite`, `MetricsRepository`, `Report`, `InMemorySource`, and `CsvSource`.
+- Since 2026-12-26, `SparkVerification`.
 - Comprehensive unit and property-based testing.
 
 ## Out-of-scope
 
-- Distributed engine adapters (Spark, Flink, etc.).
+- Adapters for engines other than Spark.
 - Approximate, non-exact analyzers (e.g., HyperLogLog, KLL).
 - Constraint suggestion engines.
 - Persistent (non-memory) storage backends.

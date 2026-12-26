@@ -1,7 +1,7 @@
 # spark-data-quality
 
-> Deequ-style data quality checks with mergeable per-partition analyzer states, metric-history anomaly detection and JSON or Markdown verification reports Scala library `io.github.trysac:spark-data-quality`, package
-> `io.github.trysac.spark_data_quality`, MIT licensed, Scala 3 on Java >= 21, standard library only.
+> Data quality checks for Apache Spark in Scala 3: declarative constraints, one pass over the data, anomaly detection against earlier runs and JSON or Markdown reports Scala library `io.github.trysac:spark-data-quality`, package
+> `io.github.trysac.spark_data_quality`, MIT licensed, Scala 3 on Java >= 21, Apache Spark as a provided dependency.
 
 ## Docs
 
