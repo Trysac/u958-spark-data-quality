@@ -4,7 +4,7 @@
 
 ThisBuild / organization := "io.github.trysac"
 ThisBuild / version := "0.1.0"
-ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / scalaVersion := "3.10.1"
 // scalafix reads the SemanticDB the compiler writes.
 ThisBuild / semanticdbEnabled := true
 
@@ -36,7 +36,7 @@ lazy val root = (project in file("."))
       // Spark is built for Scala 2.13, whose libraries Scala 3 can use.
       "org.apache.spark" % "spark-sql_2.13" % "4.3.0" % Provided
         excludeAll ExclusionRule("io.jsonwebtoken"),
-      "org.scalameta" %% "munit" % "1.3.6" % Test,
+      "org.scalameta" %% "munit" % "1.3.7" % Test,
       "org.scalameta" %% "munit-scalacheck" % "1.3.1" % Test,
     ),
     // Spark runs in its own JVM, with the packages it opens on Java 17 and later.
@@ -72,12 +72,12 @@ lazy val root = (project in file("."))
       "transport-native-kqueue",
       "transport-native-unix-common",
     ).map(name => "io.netty" % s"netty-$name" % "4.2.17.Final") ++ Seq(
-      "at.yawk.lz4" % "lz4-java" % "1.11.4",
-      "com.fasterxml.jackson.core" % "jackson-core" % "2.21.7",
-      "com.fasterxml.jackson.core" % "jackson-databind" % "2.21.7",
-      "com.google.guava" % "guava" % "33.7.2-jre",
-      "org.apache.logging.log4j" % "log4j-api" % "2.25.5",
-      "org.apache.logging.log4j" % "log4j-core" % "2.25.5",
+      "at.yawk.lz4" % "lz4-java" % "1.16.0",
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.1",
+      "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.1",
+      "com.google.guava" % "guava" % "33.8.0-jre",
+      "org.apache.logging.log4j" % "log4j-api" % "2.26.1",
+      "org.apache.logging.log4j" % "log4j-core" % "2.26.1",
       "org.xerial.snappy" % "snappy-java" % "1.1.10.9",
     ),
     // Spark 4.3.0 brings versions with known vulnerabilities. This changes them here, in the build and
@@ -104,12 +104,12 @@ lazy val root = (project in file("."))
       "transport-native-kqueue",
       "transport-native-unix-common",
     ).map(name => "io.netty" % s"netty-$name" % "4.2.17.Final") ++ Seq(
-      "at.yawk.lz4" % "lz4-java" % "1.11.4",
-      "com.fasterxml.jackson.core" % "jackson-core" % "2.21.7",
-      "com.fasterxml.jackson.core" % "jackson-databind" % "2.21.7",
-      "com.google.guava" % "guava" % "33.7.2-jre",
-      "org.apache.logging.log4j" % "log4j-api" % "2.25.5",
-      "org.apache.logging.log4j" % "log4j-core" % "2.25.5",
+      "at.yawk.lz4" % "lz4-java" % "1.16.0",
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.1",
+      "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.1",
+      "com.google.guava" % "guava" % "33.8.0-jre",
+      "org.apache.logging.log4j" % "log4j-api" % "2.26.1",
+      "org.apache.logging.log4j" % "log4j-core" % "2.26.1",
       "org.xerial.snappy" % "snappy-java" % "1.1.10.9",
     ),
     // Coverage: scoverage writes scoverage-report/scoverage.xml; scripts/Check.java enforces the
