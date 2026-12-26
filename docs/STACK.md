@@ -13,14 +13,14 @@
 | scoverage | Statement coverage of the library (the Scala 3 compiler's instrumentation); the gate reads its XML report. |
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over the locked library dependencies and the whole lockfile. |
 | gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| GitHub Actions | Thin CI wrapper over the local gates. |
 
 ## Discarded
 
 | Tool | Why not |
 |---|---|
 | sbt 2 | Not every plugin of the build is published for it yet (sbt-dependency-lock). |
-| Mill, Scala CLI | sbt is the build Dependabot, scoverage and scalafix support best. |
+| Mill, Scala CLI | sbt is the build scoverage and scalafix support best. |
 | ScalaTest | munit is smaller, has tags for the conformance tier and integrates ScalaCheck. |
 | WartRemover | The compiler's strict warnings and scalafix cover the lint without another compiler plugin. |
 | Shell scripts for gates | Not portable to Windows; the gates are a Java program in `scripts/Check.java`. |
